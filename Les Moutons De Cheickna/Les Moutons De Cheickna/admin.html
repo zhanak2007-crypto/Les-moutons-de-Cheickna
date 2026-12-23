@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace propriétaire</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="connexion" class="page etroit">
+    <h2>Espace propriétaire</h2>
+    <p id="info"></p>
+    <form class="bloc" id="formConnexion">
+      <label>E-mail<input name="email" type="email" required></label>
+      <label>Mot de passe<input name="mdp" type="password" required></label>
+      <button class="large">Se connecter</button>
+    </form>
+  </section>
+
+  <section id="gestion" class="page" hidden>
+    <div class="ligne"><h2>Tableau de bord</h2><button class="contour" onclick="deconnecter()">Se déconnecter</button></div>
+    <div class="trois" id="stats"></div>
+    <div class="bloc">
+      <h3>Logo du site</h3>
+      <label>Choisir la photo du logo<input type="file" accept="image/png,image/jpeg,image/webp" onchange="envoyerLogo(this)"></label>
+    </div>
+    <form class="bloc" id="formAnimal">
+      <h3 id="titreForm">Ajouter un animal</h3>
+      <input type="hidden" name="id">
+      <label>Nom<input name="nom" required></label>
+      <label>Type<select name="type"><option value="mouton">Mouton</option><option value="cabri">Cabri</option><option value="boeuf">Bœuf</option><option value="chameau">Chameau</option></select></label>
+      <label>Prix (FCFA)<input name="prix" type="number" min="1" required></label>
+      <label>Âge<input name="age" placeholder="ex : 2 ans"></label>
+      <label>Poids estimé (kg)<input name="poids" type="number" min="1"></label>
+      <label>Description<textarea name="description"></textarea></label>
+      <label>Photo de l'animal<input name="photo" type="file" accept="image/*"></label>
+      <div class="ligne"><button>Enregistrer</button><button type="button" class="contour" onclick="viderForm()">Annuler</button></div>
+    </form>
+    <h3>Commandes</h3>
+    <select id="filtreCommandes" aria-label="Filtrer les commandes" onchange="listerCommandes()">
+      <option value="">Toutes</option><option value="nouvelle">Nouvelles</option><option value="confirmee">Confirmées</option>
+      <option value="livree">Livrées</option><option value="annulee">Annulées</option>
+    </select>
+    <div id="commandes"></div>
+    <h3>Animaux</h3>
+    <div id="mesAnimaux"></div>
+  </section>
+</main>
+<div id="message" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Moutons de Cheickna - Moutons, cabris, bœufs et chameaux à Yopougon</title>
+<meta name="description" content="Choisissez votre mouton, cabri, bœuf ou chameau sur photo et commandez en ligne. Paiement en ligne ou à la livraison, à Abidjan.">
+<meta name="theme-color" content="#0F3B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<div class="bandeau">Une question ? Appelez-nous au <a href="tel:+2250777878757">07 77 87 87 57</a></div>
+
+<header>
+  <div class="barre">
+    <button class="marque" onclick="voir('accueil')" aria-label="Accueil">
+      <img id="logo" alt="" hidden><span id="logoDefaut" class="mono">MC</span>
+      <span class="nom">Les Moutons de Cheickna</span>
+    </button>
+    <nav id="menu">
+      <button onclick="allerA('catalogue')">Catalogue</button>
+      <button onclick="allerA('etapes')">Comment commander</button>
+      <button onclick="allerA('contact')">Contact</button>
+    </nav>
+    <button class="panier-btn" onclick="ouvrirPanier()" aria-label="Voir mon panier">
+      <svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span id="compteur">0</span>
+    </button>
+    <button class="burger" onclick="menu()" aria-label="Ouvrir le menu" aria-controls="menu">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="accueil">
+    <div class="hero">
+      <div class="hero-in">
+        <div class="hero-texte">
+          <h1>Choisissez votre bête, on vous la livre.</h1>
+          <p>Moutons, cabris, bœufs et chameaux élevés et vendus à Yopougon. Photos et prix à jour, paiement en ligne ou à la livraison.</p>
+          <div class="ligne">
+            <button class="or" onclick="allerA('catalogue')">Voir les animaux</button>
+            <a class="btn contour" href="https://wa.me/2250777878757">Écrire sur WhatsApp</a>
+          </div>
+        </div>
+        <button class="vedette" id="vedette" onclick="vedetteOuvrir()" aria-label="Voir le dernier animal arrivé">
+          <div class="arche"><span>Les animaux arrivent bientôt</span></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="engagements">
+      <ul>
+        <li>
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+          <div><b>Deux façons de payer</b><span>La totalité en ligne, ou en main propre à la livraison.</span></div>
+        </li>
+        <li>
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-4-8 7"/></svg>
+          <div><b>Vous voyez ce que vous achetez</b><span>Chaque bête a sa photo, son âge, son poids et son prix.</span></div>
+        </li>
+        <li>
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20Z"/></svg>
+          <div><b>Suivi sur WhatsApp</b><span>Après votre commande, on vous répond et on organise la livraison.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="page" id="catalogue">
+      <div class="entete-section">
+        <h2>Nos animaux</h2>
+        <span id="nombre"></span>
+      </div>
+      <div id="filtres" role="tablist" aria-label="Type d'animal">
+        <button class="puce actif" data-type="tous">Tous <span class="nb">0</span></button>
+        <button class="puce" data-type="mouton">Moutons <span class="nb">0</span></button>
+        <button class="puce" data-type="cabri">Cabris <span class="nb">0</span></button>
+        <button class="puce" data-type="boeuf">Bœufs <span class="nb">0</span></button>
+        <button class="puce" data-type="chameau">Chameaux <span class="nb">0</span></button>
+        <button class="puce" data-type="favoris">
+          <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z"/></svg>
+          Favoris <span class="nb">0</span>
+        </button>
+      </div>
+      <div class="outils">
+        <div class="recherche">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>
+          <input id="recherche" type="search" placeholder="Rechercher par nom" aria-label="Rechercher un animal" oninput="afficher()">
+        </div>
+        <select id="tri" aria-label="Trier" onchange="afficher()">
+          <option value="recent">Plus récents</option>
+          <option value="moins">Prix croissant</option>
+          <option value="plus">Prix décroissant</option>
+        </select>
+      </div>
+      <label class="case"><input type="checkbox" id="dispo" onchange="afficher()"> Afficher seulement les animaux disponibles</label>
+      <p id="info"></p>
+      <div class="grille" id="liste"></div>
+    </div>
+
+    <div class="bande" id="etapes">
+      <div class="page">
+        <h2>Comment commander</h2>
+        <ol class="etapes">
+          <li><b>Choisissez</b><span>Parcourez les animaux et ajoutez ceux qui vous plaisent au panier.</span></li>
+          <li><b>Commandez</b><span>Indiquez votre nom, votre numéro, votre adresse et votre mode de paiement.</span></li>
+          <li><b>Confirmez sur WhatsApp</b><span>Envoyez votre commande au vendeur, il organise la livraison avec vous.</span></li>
+        </ol>
+        <div class="faq">
+          <h3>Questions fréquentes</h3>
+          <details><summary>Comment payer ?</summary><p>Vous pouvez payer la totalité en ligne (Wave ou Orange Money) ou à la livraison. Pour le paiement en ligne, le vendeur vous envoie les instructions sur WhatsApp après votre commande.</p></details>
+          <details><summary>Où livrez-vous ?</summary><p>Écrivez-nous sur WhatsApp avec votre quartier : on vous confirme la zone de livraison et les frais.</p></details>
+          <details><summary>Puis-je venir voir la bête avant ?</summary><p>Oui, contactez-nous pour convenir d'un passage à Yopougon.</p></details>
+          <details><summary>Que se passe-t-il quand je commande une bête ?</summary><p>Elle vous est réservée tout de suite : personne d'autre ne peut la commander pendant que nous confirmons avec vous.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fiche" class="page" hidden>
+    <button class="lien retour" onclick="voir('accueil')">
+      <svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> Retour aux animaux
+    </button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="panier" class="page" hidden>
+    <button class="lien retour" onclick="voir('accueil')">
+      <svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> Continuer mes achats
+    </button>
+    <h2 style="margin-bottom:24px">Mon panier</h2>
+    <div id="contenu"></div>
+  </section>
+
+  <section id="commande" class="page" hidden>
+    <button class="lien retour" onclick="ouvrirPanier()">
+      <svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> Retour au panier
+    </button>
+    <h2 style="margin-bottom:24px">Finaliser la commande</h2>
+    <div class="deux">
+      <form id="formCommande">
+        <label>Nom complet<input name="nom" required minlength="2" maxlength="80" autocomplete="name"></label>
+        <label>Numéro de téléphone<input name="tel" type="tel" required minlength="8" maxlength="20" autocomplete="tel"></label>
+        <fieldset>
+          <legend>Réception de l'animal</legend>
+          <label class="choix">
+            <input type="radio" name="reception" value="livraison" checked onchange="majReception()">
+            <span><b>Je me fais livrer</b><small>On vous amène la bête. Les frais sont confirmés avec vous sur WhatsApp.</small></span>
+          </label>
+          <label class="choix">
+            <input type="radio" name="reception" value="retrait" onchange="majReception()">
+            <span><b>Je viens chercher sur place</b><small>Vous passez récupérer la bête à Yopougon. Nous vous donnons le lieu exact sur WhatsApp.</small></span>
+          </label>
+        </fieldset>
+        <div id="zoneLivraison" class="deux-champs">
+          <label>Quartier<input name="quartier" required maxlength="80" autocomplete="address-level3" placeholder="ex : Niangon Sud"></label>
+          <label>Ville<input name="ville" required maxlength="80" autocomplete="address-level2" placeholder="ex : Abidjan" value="Abidjan"></label>
+        </div>
+        <fieldset>
+          <legend>Mode de paiement</legend>
+          <label class="choix">
+            <input type="radio" name="mode" value="en_ligne" checked>
+            <span><b>Payer en ligne</b><small>La totalité, par Wave ou Orange Money. Le vendeur vous envoie les instructions sur WhatsApp.</small></span>
+          </label>
+          <label class="choix">
+            <input type="radio" name="mode" value="livraison">
+            <span><b id="libPaiement">Payer à la livraison</b><small id="detPaiement">Vous réglez en main propre quand la bête arrive.</small></span>
+          </label>
+        </fieldset>
+        <button class="large or">Valider la commande</button>
+      </form>
+      <aside class="recap" id="resume"></aside>
+    </div>
+  </section>
+
+  <section id="merci" class="page etroit" hidden>
+    <div class="confirme"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div>
+    <h2>Commande enregistrée</h2>
+    <p style="color:var(--gris);margin-top:8px">Les animaux sont réservés pour vous. WhatsApp va s'ouvrir avec votre commande déjà écrite : appuyez sur Envoyer pour que nous la confirmions. S'il ne s'ouvre pas, utilisez le bouton ci-dessous.</p>
+    <div class="bloc" id="recu"></div>
+    <div class="ligne">
+      <a class="btn or" id="lienWa">Envoyer sur WhatsApp</a>
+      <button class="contour" onclick="voir('accueil')">Retour à l'accueil</button>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="pied">
+    <div>
+      <h3>Les Moutons de Cheickna</h3>
+      <p>Vente de moutons, cabris, bœufs et chameaux à Yopougon, Abidjan. Livraison à domicile.</p>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <a href="tel:+2250777878757"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>07 77 87 87 57</a>
+      <a href="https://wa.me/2250777878757"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.800L4 20Z"/></svg>WhatsApp</a>
+    </div>
+    <div>
+      <h3>Où nous trouver</h3>
+      <a href="https://www.google.com/maps/search/?api=1&query=Yopougon+Abidjan"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>Yopougon, Abidjan</a>
+    </div>
+  </div>
+  <div class="signature">
+    <span>© Les Moutons de Cheickna</span>
+    <span>Site fait par <b>Konate Mohamed Ibrahim Zhana</b></span>
+  </div>
+</footer>
+
+<a class="flottant" href="https://wa.me/2250777878757" aria-label="Écrire sur WhatsApp">
+  <svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm5.800 14.100c-.2.700-1.400 1.300-1.900 1.400-.5.100-1.100.1-1.800-.1-.4-.1-.9-.3-1.600-.6-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.100.1.300 0 .5l-.3.500-.4.400c-.1.100-.3.300-.1.500.5.900 1.200 1.600 2 2.100.3.200.8.400 1.100.5.200.1.400.1.500-.1l.7-.9c.2-.2.400-.2.600-.1l1.900.9c.2.100.4.200.5.300.1.200.1.900-.1 1.500Z"/></svg>
+</a>
+<div id="message" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>
